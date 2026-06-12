@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Nunito_Sans, Plus_Jakarta_Sans } from "next/font/google";
+import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 
 const plusJakarta = Plus_Jakarta_Sans({
@@ -30,7 +31,10 @@ export default function RootLayout({
       lang="en"
       className={`${plusJakarta.variable} ${nunitoSans.variable} h-full scroll-smooth antialiased`}
     >
-      <body className="min-h-full bg-bone-white font-body text-on-surface">{children}</body>
+      <body className="min-h-full bg-bone-white font-body text-on-surface">
+        {children}
+        <Analytics />
+      </body>
     </html>
   );
 }

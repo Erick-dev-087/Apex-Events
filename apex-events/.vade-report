@@ -1,0 +1,46 @@
+## Vercel Web Analytics Installation
+
+Successfully installed and configured Vercel Web Analytics for the Apex Events Next.js project.
+
+### Changes Made
+
+**1. Installed Package**
+- Installed `@vercel/analytics@^2.0.1` using npm
+- Package added to dependencies in package.json
+- Updated package-lock.json with new dependencies
+
+**2. Modified Files**
+- **src/app/layout.tsx**: Added Analytics component to root layout
+  - Imported `Analytics` from `@vercel/analytics/next`
+  - Added `<Analytics />` component inside the `<body>` tag as per Next.js App Router documentation
+
+**3. Framework-Specific Implementation**
+- Used Next.js App Router configuration (not Pages Router)
+- Followed official Vercel documentation from https://vercel.com/docs/analytics/quickstart
+- Placed Analytics component in root layout (app/layout.tsx) as recommended
+
+### Implementation Details
+
+According to the latest Vercel documentation:
+- For Next.js App Router projects, the Analytics component should be added to the root layout file
+- The component should be placed within the `<body>` tag
+- This enables automatic page view tracking and web vitals collection
+
+### Verification
+
+✅ Build completed successfully (`npm run build`)
+✅ Linter passed with no errors (`npm run lint`)
+✅ Package installed correctly with updated lock file
+✅ TypeScript compilation passed
+
+### Next Steps
+
+To enable analytics on your Vercel deployment:
+1. Deploy the project to Vercel using `vercel deploy` or push to your connected Git repository
+2. Enable Web Analytics in your Vercel project dashboard under the Analytics tab
+3. Analytics data will begin appearing in your dashboard after deployment and visitor traffic
+
+### Files Modified
+- package.json
+- package-lock.json
+- src/app/layout.tsx
